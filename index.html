@@ -5,59 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapa Mental - Feudalismo</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
 <style>
 body{
     margin:0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #1f1c2c, #928dab);
-    color: white;
-    text-align: center;
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #2b5876, #1c1c1c);
+    color:white;
+    overflow-x:hidden;
 }
 
 h1{
+    text-align:center;
     margin-top:20px;
-    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
 }
 
 .mapa{
-    position: relative;
-    width: 100%;
-    height: 80vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    position:relative;
+    width:600px;
+    height:600px;
+    margin:50px auto;
 }
 
 .centro{
     position:absolute;
-    background:#f1c40f;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#f9d423;
     color:black;
-    padding:25px 40px;
+    width:170px;
+    height:170px;
     border-radius:50%;
-    font-weight:bold;
-    font-size:22px;
-    box-shadow:0 0 25px rgba(0,0,0,0.6);
-    transition:0.4s;
-}
-
-.centro:hover{
-    transform:scale(1.1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-weight:700;
+    font-size:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
 }
 
 .topico{
     position:absolute;
-    width:220px;
+    width:200px;
     padding:15px;
-    border-radius:15px;
-    background:rgba(255,255,255,0.15);
-    backdrop-filter: blur(10px);
-    cursor:pointer;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    backdrop-filter:blur(8px);
     transition:0.4s;
+    cursor:pointer;
 }
 
 .topico:hover{
     transform:scale(1.08);
-    background:rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.18);
 }
 
 .topico h3{
@@ -67,100 +72,115 @@ h1{
 
 .conteudo{
     display:none;
-    margin-top:10px;
+    margin-top:8px;
     font-size:14px;
-    text-align:left;
 }
 
 /* POSIÇÕES CIRCULARES */
-.t1{ top:10%; left:50%; transform:translateX(-50%); }
-.t2{ top:35%; left:80%; }
-.t3{ bottom:10%; left:65%; }
-.t4{ bottom:10%; left:20%; }
-.t5{ top:35%; left:5%; }
+.t1{ top:0; left:50%; transform:translateX(-50%); }
+.t2{ top:25%; right:0; }
+.t3{ bottom:0; left:50%; transform:translateX(-50%); }
+.t4{ top:25%; left:0; }
+.t5{ bottom:25%; right:0; }
+
+/* LINHAS */
+.linha{
+    position:absolute;
+    background:white;
+    height:2px;
+    width:200px;
+    top:50%;
+    left:50%;
+    transform-origin:left;
+    opacity:0.2;
+}
+
+.l1{ transform:rotate(-90deg); }
+.l2{ transform:rotate(-30deg); }
+.l3{ transform:rotate(90deg); }
+.l4{ transform:rotate(150deg); }
+.l5{ transform:rotate(30deg); }
 
 footer{
-    padding:15px;
-    background:rgba(0,0,0,0.4);
-    margin-top:20px;
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.5);
+    margin-top:40px;
+    font-size:14px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>📜 Mapa Mental Interativo - Feudalismo</h1>
+<h1>📜 Mapa Mental - Feudalismo</h1>
 
 <div class="mapa">
 
-    <div class="centro">
-        FEUDALISMO
-    </div>
+    <div class="centro">FEUDALISMO</div>
+
+    <div class="linha l1"></div>
+    <div class="linha l2"></div>
+    <div class="linha l3"></div>
+    <div class="linha l4"></div>
+    <div class="linha l5"></div>
 
     <div class="topico t1" onclick="toggle('c1')">
         <h3>📖 Contexto Histórico</h3>
         <div class="conteudo" id="c1">
-            • Idade Média<br>
-            • Queda do Império Romano (476)<br>
-            • Invasões Bárbaras<br>
-            • Ruralização da Europa
+            Idade Média<br>
+            Queda do Império Romano (476)<br>
+            Invasões Bárbaras<br>
+            Ruralização
         </div>
     </div>
 
     <div class="topico t2" onclick="toggle('c2')">
         <h3>🏰 Organização Social</h3>
         <div class="conteudo" id="c2">
-            • Nobreza<br>
-            • Clero<br>
-            • Servos<br>
-            • Sociedade hierarquizada
+            Nobreza<br>
+            Clero<br>
+            Servos<br>
+            Sociedade hierarquizada
         </div>
     </div>
 
     <div class="topico t3" onclick="toggle('c3')">
         <h3>💰 Economia</h3>
         <div class="conteudo" id="c3">
-            • Agricultura de subsistência<br>
-            • Feudos autossuficientes<br>
-            • Pouco comércio<br>
-            • Baixa circulação de moedas
+            Agricultura de subsistência<br>
+            Feudos autossuficientes<br>
+            Pouco comércio
         </div>
     </div>
 
     <div class="topico t4" onclick="toggle('c4')">
         <h3>⚔️ Suserania e Vassalagem</h3>
         <div class="conteudo" id="c4">
-            • Relação de fidelidade<br>
-            • Suserano concede terras<br>
-            • Vassalo oferece apoio militar
+            Relação de fidelidade<br>
+            Troca de terras por apoio militar
         </div>
     </div>
 
     <div class="topico t5" onclick="toggle('c5')">
         <h3>⛪ Papel da Igreja</h3>
         <div class="conteudo" id="c5">
-            • Grande poder político<br>
-            • Influência cultural<br>
-            • Controle da educação<br>
-            • Forte presença social
+            Grande poder político<br>
+            Influência cultural<br>
+            Controle da educação
         </div>
     </div>
 
 </div>
 
 <footer>
-    Feito por Bryan e Kauan – 3° Técnico <br>
-    Matéria de Geografia
+    Feito por Bryan e Kauan – 3° Técnico | Matéria de Geografia
 </footer>
 
 <script>
 function toggle(id){
-    var elemento = document.getElementById(id);
-    if(elemento.style.display === "block"){
-        elemento.style.display = "none";
-    } else{
-        elemento.style.display = "block";
-    }
+    let el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
 }
 </script>
 
