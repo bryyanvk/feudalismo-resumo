@@ -11,101 +11,83 @@
 body{
     margin:0;
     font-family:'Poppins', sans-serif;
-    background: radial-gradient(circle at top, #2b5876, #1c1c1c);
+    background: linear-gradient(135deg, #141E30, #243B55);
     color:white;
-    overflow-x:hidden;
+    text-align:center;
 }
 
 h1{
-    text-align:center;
-    margin-top:20px;
+    margin-top:30px;
     font-weight:700;
-    letter-spacing:1px;
 }
 
-.mapa{
-    position:relative;
-    width:600px;
-    height:600px;
-    margin:50px auto;
-}
-
-.centro{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:#f9d423;
-    color:black;
-    width:170px;
-    height:170px;
-    border-radius:50%;
+.container{
     display:flex;
-    justify-content:center;
+    flex-direction:column;
     align-items:center;
-    text-align:center;
+    margin-top:40px;
+}
+
+.central{
+    background:linear-gradient(45deg,#f7971e,#ffd200);
+    color:black;
+    padding:25px 50px;
+    border-radius:50px;
+    font-size:24px;
     font-weight:700;
-    font-size:20px;
-    box-shadow:0 0 30px rgba(0,0,0,0.6);
-}
-
-.topico{
-    position:absolute;
-    width:200px;
-    padding:15px;
-    background:rgba(255,255,255,0.08);
-    border-radius:20px;
-    backdrop-filter:blur(8px);
-    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
     cursor:pointer;
+    transition:0.4s;
 }
 
-.topico:hover{
-    transform:scale(1.08);
-    background:rgba(255,255,255,0.18);
+.central:hover{
+    transform:scale(1.1);
 }
 
-.topico h3{
+.topics{
+    margin-top:40px;
+    width:90%;
+    max-width:800px;
+    display:grid;
+    gap:20px;
+}
+
+.topic{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:20px;
+    cursor:pointer;
+    backdrop-filter: blur(10px);
+    transition:0.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.topic:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.15);
+}
+
+.topic h3{
     margin:0;
-    font-size:16px;
+    font-weight:500;
 }
 
-.conteudo{
+.content{
     display:none;
-    margin-top:8px;
+    margin-top:15px;
     font-size:14px;
+    text-align:left;
+    line-height:1.6;
 }
 
-/* POSIÇÕES CIRCULARES */
-.t1{ top:0; left:50%; transform:translateX(-50%); }
-.t2{ top:25%; right:0; }
-.t3{ bottom:0; left:50%; transform:translateX(-50%); }
-.t4{ top:25%; left:0; }
-.t5{ bottom:25%; right:0; }
-
-/* LINHAS */
-.linha{
-    position:absolute;
-    background:white;
-    height:2px;
-    width:200px;
-    top:50%;
-    left:50%;
-    transform-origin:left;
-    opacity:0.2;
+ul{
+    padding-left:20px;
 }
-
-.l1{ transform:rotate(-90deg); }
-.l2{ transform:rotate(-30deg); }
-.l3{ transform:rotate(90deg); }
-.l4{ transform:rotate(150deg); }
-.l5{ transform:rotate(30deg); }
 
 footer{
-    text-align:center;
+    margin-top:50px;
     padding:20px;
-    background:rgba(0,0,0,0.5);
-    margin-top:40px;
+    background:rgba(0,0,0,0.4);
     font-size:14px;
 }
 </style>
@@ -113,68 +95,72 @@ footer{
 
 <body>
 
-<h1>📜 Mapa Mental - Feudalismo</h1>
+<h1>📜 Mapa Mental Interativo - Feudalismo</h1>
 
-<div class="mapa">
+<div class="container">
 
-    <div class="centro">FEUDALISMO</div>
-
-    <div class="linha l1"></div>
-    <div class="linha l2"></div>
-    <div class="linha l3"></div>
-    <div class="linha l4"></div>
-    <div class="linha l5"></div>
-
-    <div class="topico t1" onclick="toggle('c1')">
-        <h3>📖 Contexto Histórico</h3>
-        <div class="conteudo" id="c1">
-            Idade Média<br>
-            Queda do Império Romano (476)<br>
-            Invasões Bárbaras<br>
-            Ruralização
-        </div>
+    <div class="central">
+        FEUDALISMO
     </div>
 
-    <div class="topico t2" onclick="toggle('c2')">
-        <h3>🏰 Organização Social</h3>
-        <div class="conteudo" id="c2">
-            Nobreza<br>
-            Clero<br>
-            Servos<br>
-            Sociedade hierarquizada
-        </div>
-    </div>
+    <div class="topics">
 
-    <div class="topico t3" onclick="toggle('c3')">
-        <h3>💰 Economia</h3>
-        <div class="conteudo" id="c3">
-            Agricultura de subsistência<br>
-            Feudos autossuficientes<br>
-            Pouco comércio
+        <div class="topic" onclick="toggle('c1')">
+            <h3>📖 Contexto Histórico</h3>
+            <div class="content" id="c1">
+                • Idade Média <br>
+                • Queda do Império Romano (476 d.C.) <br>
+                • Invasões bárbaras <br>
+                • Ruralização da Europa
+            </div>
         </div>
-    </div>
 
-    <div class="topico t4" onclick="toggle('c4')">
-        <h3>⚔️ Suserania e Vassalagem</h3>
-        <div class="conteudo" id="c4">
-            Relação de fidelidade<br>
-            Troca de terras por apoio militar
+        <div class="topic" onclick="toggle('c2')">
+            <h3>🏰 Organização Social</h3>
+            <div class="content" id="c2">
+                <ul>
+                    <li>Nobreza – Senhores feudais</li>
+                    <li>Clero – Igreja Católica</li>
+                    <li>Servos – Camponeses</li>
+                </ul>
+                Sociedade rígida e hierarquizada.
+            </div>
         </div>
-    </div>
 
-    <div class="topico t5" onclick="toggle('c5')">
-        <h3>⛪ Papel da Igreja</h3>
-        <div class="conteudo" id="c5">
-            Grande poder político<br>
-            Influência cultural<br>
-            Controle da educação
+        <div class="topic" onclick="toggle('c3')">
+            <h3>💰 Economia</h3>
+            <div class="content" id="c3">
+                • Agricultura de subsistência <br>
+                • Feudos autossuficientes <br>
+                • Pouco comércio <br>
+                • Baixa circulação de moedas
+            </div>
         </div>
-    </div>
 
+        <div class="topic" onclick="toggle('c4')">
+            <h3>⚔️ Suserania e Vassalagem</h3>
+            <div class="content" id="c4">
+                Relação de fidelidade entre nobres. <br>
+                O suserano concedia terras e o vassalo oferecia apoio militar.
+            </div>
+        </div>
+
+        <div class="topic" onclick="toggle('c5')">
+            <h3>⛪ Papel da Igreja</h3>
+            <div class="content" id="c5">
+                • Grande poder político <br>
+                • Influência cultural <br>
+                • Controle da educação <br>
+                • Forte influência na sociedade medieval
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <footer>
-    Feito por Bryan e Kauan – 3° Técnico | Matéria de Geografia
+    Feito por Bryan e Kauan – 3° Técnico <br>
+    Matéria de Geografia
 </footer>
 
 <script>
