@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental - Feudalismo</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    color: white;
+    text-align: center;
+}
+
+h1{
+    margin-top: 20px;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.central{
+    background: #f1c40f;
+    color: black;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.central:hover{
+    transform: scale(1.1);
+}
+
+.topics{
+    display: none;
+    margin-top: 30px;
+    max-width: 900px;
+}
+
+.topic{
+    background: rgba(255,255,255,0.15);
+    margin: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.topic:hover{
+    background: rgba(255,255,255,0.3);
+}
+
+.content{
+    display: none;
+    margin-top: 10px;
+    font-size: 15px;
+    text-align: left;
+}
+
+footer{
+    margin-top: 40px;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<h1>📜 Mapa Mental - Feudalismo</h1>
+
+<div class="container">
+
+    <div class="central" onclick="mostrarTopicos()">
+        FEUDALISMO
+    </div>
+
+    <div class="topics" id="topicos">
+
+        <div class="topic" onclick="toggleContent('c1')">
+            📖 Contexto Histórico
+            <div class="content" id="c1">
+                Surgiu na <b>Idade Média</b>, após a queda do Império Romano do Ocidente (476 d.C). 
+                A Europa passou por invasões bárbaras e crise econômica, levando à ruralização e descentralização do poder.
+            </div>
+        </div>
+
+        <div class="topic" onclick="toggleContent('c2')">
+            🏰 Organização Social
+            <div class="content" id="c2">
+                Sociedade dividida em três ordens:
+                <ul>
+                    <li><b>Nobreza</b> – donos das terras.</li>
+                    <li><b>Clero</b> – Igreja Católica.</li>
+                    <li><b>Servos</b> – trabalhadores camponeses.</li>
+                </ul>
+                Era uma sociedade rígida e hierarquizada.
+            </div>
+        </div>
+
+        <div class="topic" onclick="toggleContent('c3')">
+            💰 Economia
+            <div class="content" id="c3">
+                Economia baseada na agricultura de subsistência.
+                Pouco comércio e uso limitado de moedas.
+                O feudo era autossuficiente.
+            </div>
+        </div>
+
+        <div class="topic" onclick="toggleContent('c4')">
+            ⚔️ Relações de Suserania e Vassalagem
+            <div class="content" id="c4">
+                Relação de fidelidade entre nobres.
+                O suserano concedia terras (feudos) ao vassalo,
+                que prometia lealdade e apoio militar.
+            </div>
+        </div>
+
+        <div class="topic" onclick="toggleContent('c5')">
+            ⛪ Papel da Igreja
+            <div class="content" id="c5">
+                A Igreja Católica possuía grande poder político,
+                econômico e cultural. Controlava a educação e influenciava
+                fortemente a sociedade medieval.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    Feito por Bryan e Kauan – 3° Técnico <br>
+    Matéria de Geografia
+</footer>
+
+<script>
+function mostrarTopicos(){
+    var t = document.getElementById("topicos");
+    if(t.style.display === "block"){
+        t.style.display = "none";
+    } else{
+        t.style.display = "block";
+    }
+}
+
+function toggleContent(id){
+    var c = document.getElementById(id);
+    if(c.style.display === "block"){
+        c.style.display = "none";
+    } else{
+        c.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
