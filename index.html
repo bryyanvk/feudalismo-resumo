@@ -8,135 +8,144 @@
 <style>
 body{
     margin:0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
     color: white;
     text-align: center;
 }
 
 h1{
-    margin-top: 20px;
+    margin-top:20px;
+    font-size:28px;
 }
 
-.container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    margin-top: 30px;
+.mapa{
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
-.central{
-    background: #f1c40f;
-    color: black;
-    padding: 20px 40px;
-    border-radius: 50px;
-    font-size: 22px;
-    font-weight: bold;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    cursor: pointer;
-    transition: 0.3s;
+.centro{
+    position:absolute;
+    background:#f1c40f;
+    color:black;
+    padding:25px 40px;
+    border-radius:50%;
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+    transition:0.4s;
 }
 
-.central:hover{
-    transform: scale(1.1);
+.centro:hover{
+    transform:scale(1.1);
 }
 
-.topics{
-    display: none;
-    margin-top: 30px;
-    max-width: 900px;
+.topico{
+    position:absolute;
+    width:220px;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    cursor:pointer;
+    transition:0.4s;
 }
 
-.topic{
-    background: rgba(255,255,255,0.15);
-    margin: 15px;
-    padding: 15px;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: 0.3s;
+.topico:hover{
+    transform:scale(1.08);
+    background:rgba(255,255,255,0.3);
 }
 
-.topic:hover{
-    background: rgba(255,255,255,0.3);
+.topico h3{
+    margin:0;
+    font-size:16px;
 }
 
-.content{
-    display: none;
-    margin-top: 10px;
-    font-size: 15px;
-    text-align: left;
+.conteudo{
+    display:none;
+    margin-top:10px;
+    font-size:14px;
+    text-align:left;
 }
+
+/* POSIÇÕES CIRCULARES */
+.t1{ top:10%; left:50%; transform:translateX(-50%); }
+.t2{ top:35%; left:80%; }
+.t3{ bottom:10%; left:65%; }
+.t4{ bottom:10%; left:20%; }
+.t5{ top:35%; left:5%; }
 
 footer{
-    margin-top: 40px;
-    padding: 15px;
-    background: rgba(0,0,0,0.3);
+    padding:15px;
+    background:rgba(0,0,0,0.4);
+    margin-top:20px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>📜 Mapa Mental - Feudalismo</h1>
+<h1>📜 Mapa Mental Interativo - Feudalismo</h1>
 
-<div class="container">
+<div class="mapa">
 
-    <div class="central" onclick="mostrarTopicos()">
+    <div class="centro">
         FEUDALISMO
     </div>
 
-    <div class="topics" id="topicos">
-
-        <div class="topic" onclick="toggleContent('c1')">
-            📖 Contexto Histórico
-            <div class="content" id="c1">
-                Surgiu na <b>Idade Média</b>, após a queda do Império Romano do Ocidente (476 d.C). 
-                A Europa passou por invasões bárbaras e crise econômica, levando à ruralização e descentralização do poder.
-            </div>
+    <div class="topico t1" onclick="toggle('c1')">
+        <h3>📖 Contexto Histórico</h3>
+        <div class="conteudo" id="c1">
+            • Idade Média<br>
+            • Queda do Império Romano (476)<br>
+            • Invasões Bárbaras<br>
+            • Ruralização da Europa
         </div>
-
-        <div class="topic" onclick="toggleContent('c2')">
-            🏰 Organização Social
-            <div class="content" id="c2">
-                Sociedade dividida em três ordens:
-                <ul>
-                    <li><b>Nobreza</b> – donos das terras.</li>
-                    <li><b>Clero</b> – Igreja Católica.</li>
-                    <li><b>Servos</b> – trabalhadores camponeses.</li>
-                </ul>
-                Era uma sociedade rígida e hierarquizada.
-            </div>
-        </div>
-
-        <div class="topic" onclick="toggleContent('c3')">
-            💰 Economia
-            <div class="content" id="c3">
-                Economia baseada na agricultura de subsistência.
-                Pouco comércio e uso limitado de moedas.
-                O feudo era autossuficiente.
-            </div>
-        </div>
-
-        <div class="topic" onclick="toggleContent('c4')">
-            ⚔️ Relações de Suserania e Vassalagem
-            <div class="content" id="c4">
-                Relação de fidelidade entre nobres.
-                O suserano concedia terras (feudos) ao vassalo,
-                que prometia lealdade e apoio militar.
-            </div>
-        </div>
-
-        <div class="topic" onclick="toggleContent('c5')">
-            ⛪ Papel da Igreja
-            <div class="content" id="c5">
-                A Igreja Católica possuía grande poder político,
-                econômico e cultural. Controlava a educação e influenciava
-                fortemente a sociedade medieval.
-            </div>
-        </div>
-
     </div>
+
+    <div class="topico t2" onclick="toggle('c2')">
+        <h3>🏰 Organização Social</h3>
+        <div class="conteudo" id="c2">
+            • Nobreza<br>
+            • Clero<br>
+            • Servos<br>
+            • Sociedade hierarquizada
+        </div>
+    </div>
+
+    <div class="topico t3" onclick="toggle('c3')">
+        <h3>💰 Economia</h3>
+        <div class="conteudo" id="c3">
+            • Agricultura de subsistência<br>
+            • Feudos autossuficientes<br>
+            • Pouco comércio<br>
+            • Baixa circulação de moedas
+        </div>
+    </div>
+
+    <div class="topico t4" onclick="toggle('c4')">
+        <h3>⚔️ Suserania e Vassalagem</h3>
+        <div class="conteudo" id="c4">
+            • Relação de fidelidade<br>
+            • Suserano concede terras<br>
+            • Vassalo oferece apoio militar
+        </div>
+    </div>
+
+    <div class="topico t5" onclick="toggle('c5')">
+        <h3>⛪ Papel da Igreja</h3>
+        <div class="conteudo" id="c5">
+            • Grande poder político<br>
+            • Influência cultural<br>
+            • Controle da educação<br>
+            • Forte presença social
+        </div>
+    </div>
+
 </div>
 
 <footer>
@@ -145,21 +154,12 @@ footer{
 </footer>
 
 <script>
-function mostrarTopicos(){
-    var t = document.getElementById("topicos");
-    if(t.style.display === "block"){
-        t.style.display = "none";
+function toggle(id){
+    var elemento = document.getElementById(id);
+    if(elemento.style.display === "block"){
+        elemento.style.display = "none";
     } else{
-        t.style.display = "block";
-    }
-}
-
-function toggleContent(id){
-    var c = document.getElementById(id);
-    if(c.style.display === "block"){
-        c.style.display = "none";
-    } else{
-        c.style.display = "block";
+        elemento.style.display = "block";
     }
 }
 </script>
